@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Transaksi Baju</title>
+</head>
+<body>
+<script>
+let JumlahTransaksi = parseInt(prompt("Masukkan jumlah transaksi:"));
+let DataTransaksi = [];
+
+let TotalHarga = 0;
+let totalDiskon = 0;
+let totalPA = 0;
+
+for (let i = 1; i <= JumlahTransaksi; i++) {
+
+    let jenisBaju = prompt(`Masukkan jenis baju ke-${i}:`);
+    let hargaSatuan = parseInt(prompt(`Masukkan harga satuan ke-${i}:`));
+    let jumlahBaju = parseInt(prompt(`Masukkan jumlah baju ke-${i}:`));
+    let SesiPembelian = prompt(`Masukkan sesi pembelian (Pagi/Siang/Malam) ke-${i}:`);
+
+    let totalTransaksi = hargaSatuan * jumlahBaju;
+    let diskon = 0;
+
+    /* ================= SESI PAGI ================= */
+    if (SesiPembelian === "Pagi") {
+
+        if (jumlahBaju <= 10) {
+            diskon = 0;
+        } 
+        else if (jumlahBaju <= 20) {
+            let potong1 = 10 * hargaSatuan * 0.0;
+            let sisa = (jumlahBaju - 10) * hargaSatuan * 0.10;
+            diskon = potong1 + sisa;
+        } 
+        else {
+            let potong1 = 10 * hargaSatuan * 0.05;
+            let potong2 = 10 * hargaSatuan * 0.15;
+            let sisa = (jumlahBaju - 20) * hargaSatuan * 0.25;
+            diskon = potong1 + potong2 + sisa;
+        }
+
+    } 
+    /* ================= SESI MALAM ================= */
+    else if (SesiPembelian === "Malam") {
+
+        if (jumlahBaju <= 10) {
+            diskon = jumlahBaju * hargaSatuan * 0.05;
+        } 
+        else if (jumlahBaju <= 20) {
+            let potong1 = 10 * hargaSatuan * 0.10;
+            let sisa = (jumlahBaju - 10) * hargaSatuan * 0.25;
+            diskon = potong1 + sisa;
+        } 
+        else {
+            let potong1 = 10 * hargaSatuan * 0.15;
+            let potong2 = 10 * hargaSatuan * 0.25;
+            let sisa = (jumlahBaju - 20) * hargaSatuan * 0.35;
+            diskon = potong1 + potong2 + sisa;
+        }
+
+    } 
+    /* ================= SESI SIANG / NON MEMBER ================= */
+    else {
+        diskon = 0;
+    }
+
+
+
+    let bayar = totalTransaksi - diskon;
+
+    TotalHarga += totalTransaksi;
+    totalDiskon += diskon;
+    totalPA += bayar;
+
+    DataTransaksi.push({
+        jenisBaju: jenisBaju,
+        HargaSatuan: hargaSatuan,
+        JumlahBaju: jumlahBaju,
+        SesiPembelian: SesiPembelian
+    });
+
+console.log(`=== Transaksi ke-${i} ===`);
+console.log("Jenis baju:", jenisBaju);
+console.log("Harga satuan:", hargaSatuan);
+console.log("Jumlah baju dibeli:", jumlahBaju);
+console.log("Sesi pembelian (Pagi / Siang / Malam):", SesiPembelian);
+console.log("Jenis Baju: ", jenisBaju);
+console.log("Sesi: ", SesiPembelian);
+console.log("Total Harga: Rp ", totalTransaksi);
+console.log("Diskon:Rp", diskon);
+console.log("Total Bayar: Rp", bayar);
+}
+
+let rataRata = totalPA / JumlahTransaksi;
+
+console.log("=== REKAP AKHIR PENJUALAN ===");
+console.log("Total Transaksi:", JumlahTransaksi);
+console.log("Total Diskon: Rp " , totalDiskon);
+console.log("Total Pendapatan: Rp " , totalPA);
+console.log("Rata-rata Pendapatan: Rp ", rataRata);
+</script>
+</body>
+</html>
